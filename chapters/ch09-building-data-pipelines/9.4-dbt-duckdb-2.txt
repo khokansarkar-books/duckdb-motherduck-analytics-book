@@ -1,0 +1,9 @@
+marigold_dbt/
+  dbt_project.yml
+  models/
+    sources.yml                  where raw data lives
+    staging/stg_orders.sql       one cleaned model per source
+    staging/stg_sellers.sql
+    marts/fct_daily_sales.sql    facts and dimensions
+    marts/dim_sellers.sql
+    marts/schema.yml             tests and descriptions

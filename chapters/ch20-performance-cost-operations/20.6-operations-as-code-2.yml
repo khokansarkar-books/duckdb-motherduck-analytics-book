@@ -1,0 +1,17 @@
+# Mastering DuckDB and MotherDuck, Section 20.6 Operations as code
+# Listing 2 of 2 in this section, as printed in the book.
+# Needs: a MotherDuck account.
+
+# .github/workflows/dbt-ci.yml (outline)
+on: pull_request
+jobs:
+  dbt:
+    runs-on: ubuntu-latest
+    env:
+      motherduck_token: ${{ secrets.MOTHERDUCK_CI_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install duckdb      # and install dbt as in Chapter 9
+      - run: duckdb -c "ATTACH 'md:'; CREATE OR REPLACE DATABASE marigold_ci FROM marigold_cloud;"
+      - run: dbt build --target ci     # profile path: md:marigold_ci
+      - run: duckdb -c "ATTACH 'md:'; DROP DATABASE marigold_ci;"

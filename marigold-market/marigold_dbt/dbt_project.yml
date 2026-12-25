@@ -1,0 +1,20 @@
+# Mastering DuckDB and MotherDuck, Section 9.4: a Marigold dbt project.
+# Companion code, MIT licence.
+name: marigold_dbt
+version: "1.0.0"
+config-version: 2
+profile: marigold
+
+model-paths: ["models"]
+
+models:
+  marigold_dbt:
+    staging:
+      +schema: staging
+      +materialized: view
+    marts:
+      +schema: marts
+      +materialized: table
+
+flags:
+  send_anonymous_usage_stats: false

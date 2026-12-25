@@ -1,0 +1,16 @@
+# models/marts/schema.yml
+models:
+  - name: fct_daily_sales
+    description: One row per seller per day with orders.
+    columns:
+      - name: seller_id
+        data_tests:
+          - not_null
+          - relationships: {to: ref('dim_sellers'), field: seller_id}
+  - name: dim_sellers
+    description: One row per seller, with the current country.
+    columns:
+      - name: seller_id
+        data_tests:
+          - not_null
+          - unique

@@ -1,0 +1,10 @@
+# Mastering DuckDB and MotherDuck: companion code requirements
+duckdb>=2.0.1
+polars
+pandas
+pyarrow
+pytz
+pytest
+pyyaml
+# For the dbt project in marigold_dbt/ (optional)
+# dbt-duckdb

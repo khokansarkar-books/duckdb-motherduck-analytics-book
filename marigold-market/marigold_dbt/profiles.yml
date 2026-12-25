@@ -1,0 +1,29 @@
+# Section 9.4: the connection profile. The book prints the simplest form:
+#
+#   marigold:
+#     target: dev
+#     outputs:
+#       dev:
+#         type: duckdb
+#         path: ./marigold.duckdb
+#
+# Here the project writes its models to a separate file, marigold_dbt.duckdb, and
+# reads the lab database marigold.duckdb as an attached, read-only source. That way
+# dbt does not replace the marts.fct_daily_sales table the Chapter 9 lab built
+# (which also has a country column). `attach` is a dbt-duckdb profile option.
+#
+# Run dbt from the work folder, where the lab database and the orders lake live:
+#   cd work
+#   dbt build --project-dir ../marigold_dbt --profiles-dir ../marigold_dbt
+marigold:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ./marigold_dbt.duckdb
+      attach:
+        - path: ./marigold.duckdb
+          read_only: true
+    cloud:
+      type: duckdb
+      path: "md:marigold_cloud"   # Chapter 13: the same project on MotherDuck

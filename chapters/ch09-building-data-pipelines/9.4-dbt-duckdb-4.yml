@@ -1,0 +1,12 @@
+# Mastering DuckDB and MotherDuck, Section 9.4 dbt with DuckDB
+# Listing 4 of 4 in this section, as printed in the book.
+
+# models/marts/schema.yml
+models:
+  - name: fct_daily_sales
+    description: One row per seller per day with orders.
+    columns:
+      - name: seller_id
+        data_tests:
+          - not_null
+          - relationships: {to: ref('dim_sellers'), field: seller_id}

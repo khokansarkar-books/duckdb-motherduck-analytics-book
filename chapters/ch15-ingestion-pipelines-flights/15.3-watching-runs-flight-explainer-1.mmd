@@ -1,0 +1,8 @@
+%% Mastering DuckDB and MotherDuck, Section 15.3 Watching runs and the Flight Explainer
+%% Listing 1 of 2 in this section, as printed in the book.
+%% A Mermaid flowchart, as printed (Flight metadata).
+
+flowchart TD
+  extract[Fetch rates]:::extract --> transform[Shape rows]:::transform
+  transform --> load[Write table]:::load
+  load --> verify{Rates present?}:::check

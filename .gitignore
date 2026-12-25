@@ -1,0 +1,26 @@
+# Lab output: rebuilt on every run
+marigold-market/work/
+*.duckdb
+*.duckdb.wal
+*.ducklake
+*.sqlite
+
+# dbt
+marigold-market/marigold_dbt/target/
+marigold-market/marigold_dbt/logs/
+marigold-market/marigold_dbt/dbt_packages/
+logs/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Secrets: keep tokens out of the repo
+.env
+*.token
+
+# OS
+.DS_Store

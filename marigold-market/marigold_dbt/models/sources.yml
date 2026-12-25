@@ -1,0 +1,10 @@
+# Where raw data lives: the orders lake from Chapter 6 and the sellers table from Chapter 2.
+sources:
+  - name: raw
+    database: marigold
+    schema: raw
+    tables:
+      - name: orders
+        description: View over orders_lake/ (Chapter 6), created in the Chapter 9 lab, Step 1.
+      - name: sellers
+        description: View over main.sellers (Chapter 2).

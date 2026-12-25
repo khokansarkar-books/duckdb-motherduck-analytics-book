@@ -1,0 +1,10 @@
+# Mastering DuckDB and MotherDuck, Section 9.4 dbt with DuckDB
+# Listing 1 of 4 in this section, as printed in the book.
+
+# ~/.dbt/profiles.yml
+marigold:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ./marigold.duckdb
