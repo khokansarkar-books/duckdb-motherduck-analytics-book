@@ -95,9 +95,9 @@ Tested on DuckDB 2.0.1 in CI.
 
 The sentence *"including one made by the `MERGE` in Chapter 7"* is wrong. DuckDB 2.0 refuses `MERGE INTO` (and `INSERT … ON CONFLICT`) on a table that has a trigger: *MERGE INTO is not supported on tables with triggers*. Add this to the list of trigger limits that follows, and drop the trigger before running a `MERGE` sync.
 
-### 9.lab, Step 4, and Figure 9.3 · A seller moves country
+### 9.lab, Step 4 · A seller moves country
 
-In the lab data, seller 42 is in the **US** (countries cycle by `seller_id % 5`). The step and the figure caption should say *"from the US to the UK"*, not *"from India to the UK"*. The code is unaffected.
+In the lab data, seller 42 is in the **US** (countries cycle by `seller_id % 5`), not India. Figure 9.3 shows the same kind of move with an Indian seller; in the lab, seller 42 moves from the US to the UK. The code is unaffected.
 
 ### 11.3 · The change feed
 
