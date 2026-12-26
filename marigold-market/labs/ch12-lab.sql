@@ -6,6 +6,10 @@
 
 -- Part A, step 1. Write a Delta table.
 -- ------------------------------------------------------------
+-- ERRATA: COPY ... (FORMAT delta) does not autoload the delta extension, so load it first.
+INSTALL delta;
+LOAD delta;
+
 COPY (FROM marts.fct_daily_sales WHERE order_date < DATE '2026-12-01')
 TO 'delta_daily_sales' (FORMAT delta);
 

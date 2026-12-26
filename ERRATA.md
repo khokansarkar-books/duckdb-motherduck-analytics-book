@@ -72,6 +72,19 @@ The sentence after the listing should read: *You see inserts for the 5 late orde
 
 **Clarification.** "Run it 20 times" means running the `INSERT` 20 times. The project lab repeats it 20 times, then checks `SELECT count(*) FROM lake.order_events;` (20,005 rows in 20 files before the merge, 1 file after).
 
+### 12.lab, Part A, Step 1 · Write a Delta table
+
+**Problem.** In a fresh session, `COPY … TO 'delta_daily_sales' (FORMAT delta)` fails with *Copy Function with name delta does not exist!* DuckDB autoloads the `delta` extension for `delta_scan` and `ATTACH … (TYPE delta)`, but not for the `COPY` format.
+
+**Fix.** Load the extension first:
+
+```sql
+INSTALL delta;
+LOAD delta;
+```
+
+Tested on DuckDB 2.0.1 in CI.
+
 ## Text corrections
 
 ### 5.lab, Step 5 · Storage info for the VARIANT column
@@ -105,7 +118,7 @@ These pieces are not in the book; they make the labs run end to end.
 
 Tested in December 2026 on Linux:
 
-- Every local lab (Chapters 1 to 12 and 20) with **DuckDB 2.0.0** and the official extension packages (`spatial`, `sqlite`, `quack`, `ducklake`, `delta`, `postgres`, `httpfs` and others); the core labs also on **DuckDB 2.0.1**
+- Every local lab (Chapters 1 to 12 and 20) with **DuckDB 2.0.0** and the official extension packages (`spatial`, `sqlite`, `quack`, `ducklake`, `delta`, `postgres`, `httpfs` and others); and every local lab again on **DuckDB 2.0.1** in GitHub Actions, including the Chapter 12 Delta `COPY`, which needs 2.0.1
 - All printed SQL parsed by DuckDB, all Python and YAML parsed
 - The Section 7.1, 7.2, 7.4 and 10.4 PostgreSQL listings against PostgreSQL 16
 - The dbt project with dbt-core 1.12 and dbt-duckdb 1.12 (8 checks pass, and again on a rerun)
@@ -116,4 +129,3 @@ Tested in December 2026 on Linux:
 - The MotherDuck chapters (13 to 19) and the MotherDuck parts of Chapters 12 and 20. They are in `cloud/` and need an account.
 - Iceberg REST catalogs, S3, GCS and Azure storage, ODBC and MySQL
 - The Node.js listing (Section 2.4) and the DuckDB-Wasm listing (Section 16.5)
-- `COPY … (FORMAT delta)` in the 12.lab. It needs DuckDB 2.0.1 or later (it is new in 2.0.1); the runner skips the lab on older versions, and the CI workflow runs it on 2.0.1.

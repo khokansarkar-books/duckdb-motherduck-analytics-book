@@ -28,28 +28,6 @@ jobs:
       - name: Show DuckDB version
         run: python -c "import duckdb; print(duckdb.__version__)"
 
-      - name: Delta extension check (temporary)
-        continue-on-error: true
-        run: |
-          python - <<'PY'
-          import duckdb
-          con = duckdb.connect()
-          con.execute("INSTALL delta; LOAD delta")
-          print(con.sql("SELECT extension_name, extension_version, install_mode FROM duckdb_extensions() WHERE extension_name='delta'").fetchall())
-          con.execute("CREATE TABLE t AS SELECT range AS i FROM range(10)")
-          for q in ["COPY t TO 'd1' (FORMAT delta)", "CREATE TABLE d2 AS FROM t"]:
-              try:
-                  con.execute(q); print('ok', q)
-              except Exception as e:
-                  print('fail', q, e)
-          try:
-              con.execute("ATTACH 'd3' AS d3 (TYPE delta)"); print('attach ok')
-              con.execute("CREATE TABLE d3.d3 AS FROM t"); print('ctas into attached ok')
-          except Exception as e:
-              print('fail attach/ctas', e)
-          print(con.sql("SELECT function_name FROM duckdb_functions() WHERE function_name ILIKE '%delta%'").fetchall())
-          PY
-
       - name: Run the labs and check the book's numbers
         run: pytest -q tests
 
