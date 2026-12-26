@@ -46,10 +46,23 @@ def statements(path):
         else:
             kept.append(line)
     text = '\n'.join(kept)
+    # A statement is expected to fail when the source line that ends it carries
+    # an 'expect-error' comment. The line is found in the source, walking
+    # forward, because DuckDB versions differ in which statement a trailing
+    # comment is attached to.
+    code_lines = [l.split('--')[0].strip() for l in kept]
+    cursor = 0
     for st in duckdb.extract_statements(text):
         q = st.query
-        # extract_statements keeps leading comments with the statement
-        expect = bool(re.search(r'--[^\n]*expect-error', q))
+        code = [l.split('--')[0].strip() for l in q.split('\n')]
+        code = [c for c in code if c]
+        last = code[-1].rstrip(';').strip() if code else ''
+        expect = False
+        for i in range(cursor, len(kept)):
+            if last and code_lines[i].rstrip(';').strip() == last:
+                expect = bool(re.search(r'--[^\n]*expect-error', kept[i]))
+                cursor = i + 1
+                break
         yield q, expect
 
 
