@@ -100,6 +100,10 @@ The tests check the numbers the book prints, among them: 1,000,000 orders; the A
 
 Delete `marigold-market/work/`. Nothing else is written outside the repository, except DuckDB's extension cache in `~/.duckdb`.
 
+## On the website
+
+- [Posts from this book](https://khokansarkar-books.github.io/books/duckdb-motherduck-analytics/#posts): short, practical fixes for real problems
+
 ## Also in the Data & AI Mastering Series
 
 - *Mastering ClickHouse* · [Kindle](https://www.amazon.com/dp/B0HW34T51Z)
